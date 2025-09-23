@@ -36,7 +36,7 @@ const HireMeModal = ({ isOpen, onClose }) => {
   const handleSubmit = (e) => {
     e.preventDefault();
     setIsSubmitting(true);
-    
+
     // Simulate form submission
     setTimeout(() => {
       setIsSubmitting(false);
@@ -62,14 +62,14 @@ const HireMeModal = ({ isOpen, onClose }) => {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       {/* Backdrop */}
-      <div 
+      <div
         className="absolute inset-0 bg-slate-900/80 backdrop-blur-sm transition-opacity duration-300"
         onClick={onClose}
       ></div>
 
       {/* Modal */}
       <div className="relative w-full max-w-4xl max-h-[90vh] bg-slate-800/95 backdrop-blur-xl border border-slate-700/50 rounded-3xl shadow-2xl shadow-slate-900/50 overflow-hidden animate-modal-appear">
-        
+
         {/* Background Effects */}
         <div className="absolute inset-0">
           <div className="absolute w-96 h-96 rounded-full bg-gradient-to-r from-cyan-500/10 to-blue-500/10 blur-3xl top-0 right-0 animate-pulse"></div>
@@ -87,20 +87,20 @@ const HireMeModal = ({ isOpen, onClose }) => {
         </button>
 
         <div className="relative z-10 flex flex-col lg:flex-row h-full max-h-[90vh]">
-          
+
           {/* Left Side - Header & Info */}
           <div className="lg:w-2/5 p-8 lg:p-12 bg-gradient-to-br from-slate-800/50 to-slate-900/50 flex flex-col justify-center">
             <div className="text-center lg:text-left">
               <div className="inline-block px-4 py-2 bg-gradient-to-r from-cyan-500/20 to-blue-500/20 backdrop-blur-sm border border-cyan-500/30 rounded-full mb-6">
                 <span className="text-cyan-300 text-sm font-medium tracking-wide">LET'S WORK TOGETHER</span>
               </div>
-              
+
               <h2 className="text-4xl lg:text-5xl font-bold mb-6">
                 <span className="bg-gradient-to-r from-white to-slate-200 bg-clip-text text-transparent">Ready to </span>
                 <span className="bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-500 bg-clip-text text-transparent">Hire Me</span>
                 <span className="bg-gradient-to-r from-white to-slate-200 bg-clip-text text-transparent">?</span>
               </h2>
-              
+
               <p className="text-slate-400 text-lg leading-relaxed mb-8">
                 Let's discuss your project and bring your vision to life with cutting-edge web solutions.
               </p>
@@ -298,6 +298,10 @@ const HireMeModal = ({ isOpen, onClose }) => {
           animation: modal-appear 0.3s ease-out;
         }
       `}</style>
+
+      
+     
+      
     </div>
   );
 };

@@ -38,9 +38,17 @@ const About = () => {
       section.addEventListener('mousemove', updateMousePosition);
       return () => section.removeEventListener('mousemove', updateMousePosition);
     }
+
+
+
+
   }, []);
-
-
+  const handleDownload = () => {
+    const link = document.createElement("a");
+    link.href = "/Resume.pdf";     // File inside public/
+    link.download = "Resume.pdf";  // Name of the file when saved
+    link.click();
+  };
 
   const skills = [
     { name: 'Frontend Development', level: 90 },
@@ -88,21 +96,21 @@ const About = () => {
 
           {/* Image Section */}
           <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-slate-800/80 to-slate-700/80 backdrop-blur-sm border border-slate-600/50 shadow-2xl">
-                <div className="aspect-[4/5] relative">
-                  <img
-                    src="./profile.jpeg"
-                    alt="Profile"
-                    className="w-full h-full object-cover shadow-[0_0_50px_2px_rgba(59,130,246,0.7)] transition-all duration-500 group-hover:scale-105"
-                  />
-                  
-                 
-                  
-                  
-                  {/* Decorative Corner Elements */}
-                  <div className="absolute top-4 right-4 w-3 h-3 bg-cyan-400/60 rounded-full animate-pulse"></div>
-                  <div className="absolute bottom-4 left-4 w-2 h-2 bg-purple-400/60 rounded-full animate-pulse" style={{ animationDelay: '1s' }}></div>
-                </div>
-              </div>
+            <div className="aspect-[4/5] relative">
+              <img
+                src="./profile.jpeg"
+                alt="Profile"
+                className="w-full h-full object-cover shadow-[0_0_50px_2px_rgba(59,130,246,0.7)] transition-all duration-500 group-hover:scale-105"
+              />
+
+
+
+
+              {/* Decorative Corner Elements */}
+              <div className="absolute top-4 right-4 w-3 h-3 bg-cyan-400/60 rounded-full animate-pulse"></div>
+              <div className="absolute bottom-4 left-4 w-2 h-2 bg-purple-400/60 rounded-full animate-pulse" style={{ animationDelay: '1s' }}></div>
+            </div>
+          </div>
 
           {/* Content Section */}
           <div className={`space-y-8 transition-all duration-1000 delay-300 ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-10'
@@ -165,7 +173,7 @@ const About = () => {
             {/* CTA Button */}
             <div className={`transition-all duration-500 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
               }`} style={{ transitionDelay: '1500ms' }}>
-              <button className="group px-8 py-4 bg-gradient-to-r from-cyan-600 to-blue-600 rounded-xl font-semibold text-white transition-all duration-300 hover:shadow-lg hover:shadow-cyan-500/25 hover:scale-105 active:scale-95">
+              <button onClick={handleDownload} className="group px-8 py-4 bg-gradient-to-r from-cyan-600 to-blue-600 rounded-xl font-semibold text-white transition-all duration-300 hover:shadow-lg hover:shadow-cyan-500/25 hover:scale-105 active:scale-95">
                 <span className="relative z-10">Download Resume</span>
                 <span className="inline-block ml-2 transition-transform duration-300 group-hover:translate-x-1">↓</span>
               </button>

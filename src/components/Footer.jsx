@@ -1,5 +1,7 @@
+import React, { useRef, useEffect } from 'react';
+
 const Footer = () => (
-  <footer className="relative min-h-screen bg-black overflow-hidden">
+  <footer id="Footer"  className="relative min-h-screen bg-black overflow-hidden">
     {/* Animated Background */}
     <div className="absolute inset-0">
       {/* Dynamic gradient mesh */}
@@ -180,25 +182,9 @@ const Footer = () => (
 
       {/* Bottom CTA - Improved Grid */}
       <div className="mt-16 pt-12 border-t border-gray-800/50">
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 items-center">
-          <div className="md:col-span-2 lg:col-span-2">
-            <p className="text-gray-400 text-base mb-4 md:mb-0">Ready to build something amazing together?</p>
-          </div>
-          <div className="md:col-span-2 lg:col-span-2 flex flex-col sm:flex-row gap-3 justify-end">
-            <a 
-              href="#projects"
-              className="px-6 py-3 bg-gradient-to-r from-purple-600 to-cyan-600 rounded-xl font-semibold text-white text-center transition-all duration-300 hover:scale-105 hover:shadow-[0_0_25px_rgba(168,85,247,0.4)]"
-            >
-              View My Work
-            </a>
-            <a 
-              href="/resume.pdf"
-              className="px-6 py-3 border border-gray-600 rounded-xl font-semibold text-gray-300 backdrop-blur-sm text-center transition-all duration-300 hover:border-purple-500 hover:bg-purple-500/10 hover:text-white"
-            >
-              Download Resume
-            </a>
-          </div>
-        </div>
+        
+            <p className="text-gray-400 text-base text-center mb-4 md:mb-5">Ready to build something amazing together?</p>
+          
       </div>
     </div>
 

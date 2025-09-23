@@ -1,5 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { DotLottieReact } from '@lottiefiles/dotlottie-react';
+import { motion } from 'framer-motion';
+import { scrollToSection } from "../utils/scrollToSection";
+import HireMeModal from './HireMe';
 
 const container = {
   hidden: { opacity: 0 },
@@ -38,6 +41,7 @@ const floatingItem = {
 
 const Header = () => {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
+  const [isHireMeOpen, setIsHireMeOpen] = useState(false);
 
   useEffect(() => {
     const updateMousePosition = (e) => {
@@ -135,12 +139,12 @@ const Header = () => {
 
               {/* Action Buttons */}
               <div variants={item} className="flex flex-col sm:flex-row gap-6">
-                <button className="group relative px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 rounded-xl font-semibold text-white transition-all duration-300 hover:shadow-lg hover:shadow-blue-500/25 hover:scale-105 active:scale-95">
+                <button onClick={() => setIsHireMeOpen(true)} className="group relative px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 rounded-xl font-semibold text-white transition-all duration-300 hover:shadow-lg hover:shadow-blue-500/25 hover:scale-105 active:scale-95">
                   <span className="relative z-10">Let's Connect</span>
                   <div className="absolute inset-0 bg-gradient-to-r from-blue-500 to-purple-500 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                 </button>
 
-                <button className="group px-8 py-4 border border-slate-600 rounded-xl font-semibold text-slate-300 backdrop-blur-sm transition-all duration-300 hover:border-slate-500 hover:bg-slate-800/50 hover:text-white">
+                <button onClick={() => scrollToSection("Projects")} className="group px-8 py-4 border border-slate-600 rounded-xl font-semibold text-slate-300 backdrop-blur-sm transition-all duration-300 hover:border-slate-500 hover:bg-slate-800/50 hover:text-white">
                   View My Work
                   <span className="inline-block ml-2 transition-transform duration-300 group-hover:translate-x-1">→</span>
                 </button>
@@ -178,6 +182,10 @@ const Header = () => {
           </div>
         </div>
       </header>
+      {isHireMeOpen && (
+        <HireMeModal isOpen={isHireMeOpen} onClose={() => setIsHireMeOpen(false)} />
+      )}
+
     </div>
   );
 };

@@ -5,7 +5,7 @@ const projects = [
   {
     title: "Health Connect",
     description: "A comprehensive platform connecting patients with healthcare providers, featuring seamless appointment scheduling, telemedicine services, and real-time health monitoring.",
-    image: "../assets/healthcare.jpeg",
+    image: "../assets/healthcare.png",
     link: "https://health-connect-gamma.vercel.app/",
     tech: ["React", "CSS", "JavaScript", "API"],
     year: "2024"
@@ -18,14 +18,7 @@ const projects = [
     tech: ["JavaScript", "HTML", "CSS", "API"],
     year: "2024"
   },
-  {
-    title: "StreamFlix",
-    description: "A Netflix-inspired streaming platform with personalized recommendations, advanced search, user profiles, and high-quality content delivery.",
-    image: "./assets/netflix.webp",
-    link: "https://famous-snickerdoodle-79a91a.netlify.app/",
-    tech: ["React", "API", "CSS"],
-    year: "2024"
-  },
+  
   {
     title: "SkyScape",
     description: "A modern travel agency platform offering seamless booking experiences for flights, hotels, and vacation packages with intelligent recommendations.",
@@ -41,14 +34,6 @@ const projects = [
     link: "https://sahil-todo-app-app.netlify.app/",
     tech: ["JavaScript", "Local Storage", "CSS"],
     year: "2023"
-  },
-  {
-    title: "PulsePost",
-    description: "A dynamic blogging platform empowering creators with rich text editing, community engagement, analytics dashboard, and monetization tools.",
-    image: "./assets/blog.webp",
-    link: "https://iblog-app-01.netlify.app/",
-    tech: ["React", "Node.js", "Database"],
-    year: "2024"
   },
 ];
 
