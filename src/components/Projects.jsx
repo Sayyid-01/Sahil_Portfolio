@@ -14,7 +14,7 @@ const projects = [
     title: "Pokemon Explorer",
     description: "An immersive Pokémon database featuring the original 150 Pokémon with detailed statistics, evolutionary chains, and stunning visual galleries for enthusiasts.",
     image: "../assets/pokemon.jpeg",
-    link: "https://pokemon150.netlify.app/",
+    link: "https://pokemon122.netlify.app/",
     tech: ["JavaScript", "HTML", "CSS", "API"],
     year: "2024"
   },
