@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import Stars from './Stars';
 
 // Enhanced projects data with more details
 const projects = [
@@ -18,15 +19,6 @@ const projects = [
     tech: ["JavaScript", "HTML", "CSS", "API"],
     year: "2024"
   },
-  
-  {
-    title: "SkyScape",
-    description: "A modern travel agency platform offering seamless booking experiences for flights, hotels, and vacation packages with intelligent recommendations.",
-    image: "./assets/travel aggency.png",
-    link: "https://sky-scraper-pi.vercel.app/",
-    tech: ["React", "Vercel", "CSS"],
-    year: "2024"
-  },
   {
     title: "To-Do Pro",
     description: "An intelligent task management system with smart prioritization, progress tracking, reminder systems, and collaborative features for enhanced productivity.",
@@ -34,6 +26,14 @@ const projects = [
     link: "https://sahil-todo-app-app.netlify.app/",
     tech: ["JavaScript", "Local Storage", "CSS"],
     year: "2023"
+  },
+  {
+    title: "Code Quest",
+    description: "A modern stack overflow clone, offering a platform for coding enthusiasts to share knowledge and seek help from experienced developers.",
+    image: "./assets/stackoverflow.png",
+    link: "https://stackoverflow-opal-eight.vercel.app/",
+    tech: ["Next", "Vercel", "Tailwind", "API", "MongoDB", ],
+    year: "2024"
   },
 ];
 
@@ -100,8 +100,9 @@ const Projects = () => {
     <section
       id='projects'
       ref={sectionRef}
-      className="relative min-h-screen bg-gradient-to-br from-slate-800 via-slate-900 to-slate-900 py-24 overflow-hidden"
+      className="relative min-h-screen bg-gradient-to-br from-slate-950 via-slate-950 to-slate-950 py-24 overflow-hidden"
     >
+      <Stars />
       {/* Background Effects */}
       <div className="absolute inset-0">
         <div className="absolute w-96 h-96 rounded-full bg-gradient-to-r from-blue-500/15 to-purple-500/15 blur-3xl top-1/4 right-1/4 animate-pulse"></div>

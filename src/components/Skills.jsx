@@ -1,238 +1,295 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useMemo, useState, useEffect, useRef } from "react";
+import Stars from "./Stars";
 
-// Mock skill logos - replace with your actual imports
-const htmlLogo = '/assets/html-logo.webp';
-const cssLogo = '/assets/css-logo.png';
-const jsLogo = '/assets/js-logo.png';
-const reactLogo = '/assets/react-logo.png';
-const reduxLogo = '/assets/redux-logo.png';
-const tailwindLogo = '/assets/talwind-logo.avif';
-const nodeLogo = '/assets/node.png';
-const bootstrapLogo = '/assets/bootstrap.jpeg';
 
-const skills = [
-  { name: "HTML", logo: htmlLogo, color: "from-orange-500/20 to-red-500/20", border: "border-orange-500/30" },
-  { name: "CSS", logo: cssLogo, color: "from-blue-500/20 to-cyan-500/20", border: "border-blue-500/30" },
-  { name: "JavaScript", logo: jsLogo, color: "from-yellow-500/20 to-amber-500/20", border: "border-yellow-500/30" },
-  { name: "React", logo: reactLogo, color: "from-cyan-500/20 to-blue-500/20", border: "border-cyan-500/30" },
-  { name: "Redux", logo: reduxLogo, color: "from-purple-500/20 to-indigo-500/20", border: "border-purple-500/30" },
-  { name: "Tailwind CSS", logo: tailwindLogo, color: "from-teal-500/20 to-cyan-500/20", border: "border-teal-500/30" },
-  { name: "Node.js", logo: nodeLogo, color: "from-green-500/20 to-emerald-500/20", border: "border-green-500/30" },
-  { name: "Bootstrap", logo: bootstrapLogo, color: "from-violet-500/20 to-purple-500/20", border: "border-violet-500/30" }
+const SKILLS = [
+  { name: "React", src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg", color: "#61DAFB" },
+  { name: "JavaScript", src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg", color: "#F7DF1E" },
+  { name: "TypeScript", src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg", color: "#3178C6" },
+  { name: "Next.js", src: "https://raw.githubusercontent.com/devicons/devicon/master/icons/nextjs/nextjs-original.svg", color: "#000000" },
+  { name: "Tailwind", src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg", color: "#06B6D4" },
+  { name: "Node.js", src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg", color: "#339933" },
+  { name: "Express", src: "https://cdn.simpleicons.org/express", color: "#000000" },
+  { name: "Git", src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-plain.svg", color: "#F05032" },
+  { name: "GitHub", src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg", color: "#181717" },
+  { name: "PostgreSQL", src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-plain.svg", color: "#4169E1" },
+  { name: "HTML5", src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg", color: "#E34F26" },
+  { name: "CSS3", src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg", color: "#1572B6" },
+  { name: "MongoDB", src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-plain.svg", color: "#47A248" },
+  { name: "NPM", src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/npm/npm-original-wordmark.svg", color: "#CB3837" },
+  { name: "Python", src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg", color: "#3776AB" },
+  { name: "SQL", src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg", color: "#4479A1" },
+  { name: "redux toolkit", src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redux/redux-original.svg", color: "#764ABC" },
+  { name: "Rest API", src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postman/postman-plain.svg", color: "#FF6C37" },
+  { name: "Bootstrap", src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-plain.svg", color: "#7952B3" },
+  { name: "Shadcn UI", src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/materialui/materialui-original.svg", color: "#007FFF" },
 ];
 
-const Skills = () => {
-  const [isVisible, setIsVisible] = useState(false);
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
-  const sectionRef = useRef(null);
-  const scrollingSkills = skills.concat(skills).concat(skills); // Triple for seamless loop
+export default function SkillsFloating() {
+  const [rotation, setRotation] = useState({ x: 0, y: 0 });
+  const [hoveredSkill, setHoveredSkill] = useState(null);
+  const [autoRotate, setAutoRotate] = useState(true);
+  const [isDragging, setIsDragging] = useState(false);
+  const [lastMousePos, setLastMousePos] = useState({ x: 0, y: 0 });
+  const animationRef = useRef(null);
+  const inactivityTimerRef = useRef(null);
 
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-        }
-      },
-      { threshold: 0.3 }
-    );
 
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
-    }
 
-    return () => observer.disconnect();
+  // Distribute skills in a sphere using proper spherical coordinates
+  const items = useMemo(() => {
+    const radius = 220; // sphere radius
+
+    return SKILLS.map((skill, i) => {
+      // Use golden angle for better distribution
+      const phi = Math.acos(1 - 2 * (i + 0.5) / SKILLS.length);
+      const theta = Math.PI * (1 + Math.sqrt(5)) * i;
+
+      const x = radius * Math.sin(phi) * Math.cos(theta);
+      const y = radius * Math.sin(phi) * Math.sin(theta);
+      const z = radius * Math.cos(phi);
+
+      return {
+        ...skill,
+        x,
+        y,
+        z,
+      };
+    });
   }, []);
 
+  // Auto-rotation animation
   useEffect(() => {
-    const updateMousePosition = (e) => {
-      if (sectionRef.current) {
-        const rect = sectionRef.current.getBoundingClientRect();
-        setMousePosition({ 
-          x: e.clientX - rect.left, 
-          y: e.clientY - rect.top 
-        });
-      }
+    if (!autoRotate || isDragging) return;
+
+    let startTime = Date.now();
+    const animate = () => {
+      const elapsed = (Date.now() - startTime) / 1000;
+      setRotation(prev => ({
+        x: Math.sin(elapsed * 0.3) * 15,
+        y: prev.y + 0.5, // Continuous rotation
+      }));
+      animationRef.current = requestAnimationFrame(animate);
     };
 
-    const section = sectionRef.current;
-    if (section) {
-      section.addEventListener('mousemove', updateMousePosition);
-      return () => section.removeEventListener('mousemove', updateMousePosition);
+    animationRef.current = requestAnimationFrame(animate);
+    return () => cancelAnimationFrame(animationRef.current);
+  }, [autoRotate, isDragging]);
+
+  // Project 3D coordinates to 2D
+  const project3D = (x, y, z, rotX, rotY) => {
+    // Rotate around Y axis
+    const cosY = Math.cos((rotY * Math.PI) / 180);
+    const sinY = Math.sin((rotY * Math.PI) / 180);
+    const x1 = x * cosY - z * sinY;
+    const z1 = x * sinY + z * cosY;
+
+    // Rotate around X axis
+    const cosX = Math.cos((rotX * Math.PI) / 180);
+    const sinX = Math.sin((rotX * Math.PI) / 180);
+    const y1 = y * cosX - z1 * sinX;
+    const z2 = y * sinX + z1 * cosX;
+
+    // Perspective projection with stronger depth effect
+    const perspective = 800;
+    const scale = perspective / (perspective + z2);
+
+    return {
+      x: x1 * scale,
+      y: y1 * scale,
+      z: z2,
+      scale: scale * 1.1, // Amplify size difference
+    };
+  };
+
+  const handleMouseDown = (e) => {
+    setIsDragging(true);
+    setAutoRotate(false);
+    setLastMousePos({ x: e.clientX, y: e.clientY });
+
+    // Clear any existing timer
+    if (inactivityTimerRef.current) {
+      clearTimeout(inactivityTimerRef.current);
     }
+  };
+
+  const handleMouseMove = (e) => {
+    if (isDragging) {
+      const deltaX = e.clientX - lastMousePos.x;
+      const deltaY = e.clientY - lastMousePos.y;
+
+      setRotation(prev => ({
+        x: prev.x - deltaY * 0.5,
+        y: prev.y + deltaX * 0.5,
+      }));
+
+      setLastMousePos({ x: e.clientX, y: e.clientY });
+    }
+  };
+
+  const handleMouseUp = () => {
+    setIsDragging(false);
+
+    // Start a 3-second timer to resume auto-rotation
+    inactivityTimerRef.current = setTimeout(() => {
+      setAutoRotate(true);
+    }, 3000);
+  };
+
+  useEffect(() => {
+    if (isDragging) {
+      window.addEventListener('mousemove', handleMouseMove);
+      window.addEventListener('mouseup', handleMouseUp);
+      return () => {
+        window.removeEventListener('mousemove', handleMouseMove);
+        window.removeEventListener('mouseup', handleMouseUp);
+      };
+    }
+  }, [isDragging, lastMousePos]);
+
+  // Cleanup timer on unmount
+  useEffect(() => {
+    return () => {
+      if (inactivityTimerRef.current) {
+        clearTimeout(inactivityTimerRef.current);
+      }
+    };
   }, []);
 
   return (
-    <section 
-      id='skills'
-      ref={sectionRef}
-      className="relative min-h-screen bg-gradient-to-br from-slate-800 via-slate-900 to-slate-900 py-20 ]"
-    >
-      {/* Animated Background */}
-      <div className="absolute inset-0">
-        <div 
-          className="absolute w-96 h-96 rounded-full bg-gradient-to-r from-purple-500/15 to-blue-500/15 blur-3xl transition-transform duration-1000 ease-out"
-          style={{
-            transform: `translate(${mousePosition.x * 0.02}px, ${mousePosition.y * 0.02}px)`,
-          }}
-        />
-        <div 
-          className="absolute top-1/4 right-1/3 w-80 h-80 rounded-full bg-gradient-to-r from-cyan-500/10 to-emerald-500/10 blur-3xl transition-transform duration-1000 ease-out"
-          style={{
-            transform: `translate(${mousePosition.x * -0.015}px, ${mousePosition.y * -0.015}px)`,
-          }}
-        />
-      </div>
+    <>
 
-      {/* Grid Pattern */}
-      <div 
-        className="absolute inset-0 opacity-5"
-        style={{
-          backgroundImage: `
-            linear-gradient(rgba(59, 130, 246, 0.1) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(59, 130, 246, 0.1) 1px, transparent 1px)
-          `,
-          backgroundSize: '50px 50px'
-        }}
-      />
+      <div className="min-h-screen bg-gradient-to-br from-slate-950 via-slate-950 to-slate-950 flex items-center justify-center p-4 sm:p-8 relative overflow-hidden" id="skills">
+        {/* Animated stars background */}
+        <Stars />
 
-      <div className="relative z-10 container mx-auto px-6 lg:px-8">
-        
-        {/* Section Header */}
-        <div className={`text-center mb-16 transition-all duration-1000 ${
-          isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
-        }`}>
-          <div className="inline-block px-6 py-3 bg-gradient-to-r from-blue-500/10 to-purple-500/10 backdrop-blur-sm border border-blue-500/20 rounded-full mb-6">
-            <span className="text-blue-300 text-sm font-medium tracking-wide uppercase">Technologies I Master</span>
+        <div className="w-full max-w-4xl relative z-10">
+          <div className={`text-center mb-16 transition-all duration-1000 `}>
+            <div className="inline-block px-6 py-3 bg-gradient-to-r from-blue-500/10 to-purple-500/10 backdrop-blur-sm border border-blue-500/20 rounded-full mb-6">
+              <span className="text-blue-300 text-sm font-medium tracking-wide uppercase">Technologies I Master</span>
+            </div>
+
+            <h2 className="text-5xl md:text-6xl lg:text-7xl font-bold leading-tight mb-6">
+              <span className="bg-gradient-to-r from-white to-slate-300 bg-clip-text text-transparent">My </span>
+              <span className="bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-500 bg-clip-text text-transparent">Skills</span>
+            </h2>
+
+            <p className="text-slate-400 text-lg max-w-2xl mx-auto leading-relaxed">
+              Expertise in modern web technologies and frameworks, constantly evolving with the latest industry trends.
+            </p>
           </div>
-          
-          <h2 className="text-5xl md:text-6xl lg:text-7xl font-bold leading-tight mb-6">
-            <span className="bg-gradient-to-r from-white to-slate-300 bg-clip-text text-transparent">My </span>
-            <span className="bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-500 bg-clip-text text-transparent">Skills</span>
-          </h2>
-          
-          <p className="text-slate-400 text-lg max-w-2xl mx-auto leading-relaxed">
-            Expertise in modern web technologies and frameworks, constantly evolving with the latest industry trends.
-          </p>
-        </div>
 
-        {/* Skills Marquee */}
-        <div className={`relative transition-all duration-1000 delay-300 ${
-          isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
-        }`}>
-          
-          {/* Gradient Masks for smooth edges */}
-          <div className="absolute left-0 top-0 bottom-0 w-32 bg-gradient-to-r from-slate-900 via-slate-900/50 to-transparent z-10 pointer-events-none"></div>
-          <div className="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-slate-900 via-slate-900/50 to-transparent z-10 pointer-events-none"></div>
-          
-          {/* Main Skills Track */}
-          <div className="overflow-hidden">
-            <div 
-              className="flex animate-scroll"
+          <div
+            className="relative mx-auto cursor-grab active:cursor-grabbing select-none"
+            style={{
+              width: "min(90vw, 600px)",
+              height: "min(90vw, 600px)",
+              maxWidth: "600px",
+              maxHeight: "600px",
+              perspective: "1000px",
+            }}
+            onMouseDown={handleMouseDown}
+            onMouseLeave={handleMouseUp}
+          >
+            {/* Background glow */}
+            <div className="absolute inset-0 bg-gradient-radial from-blue-500/20 to-transparent rounded-full blur-3xl" />
+
+            {/* 3D sphere container */}
+            <div
+              className="relative w-full h-full flex items-center justify-center"
               style={{
-                width: `${scrollingSkills.length * 280}px`,
-                animationDuration: '60s',
-                animationTimingFunction: 'linear',
-                animationIterationCount: 'infinite'
+                transformStyle: "preserve-3d",
               }}
             >
-              {scrollingSkills.map((skill, index) => (
-                <div 
-                  key={`${skill.name}-${index}`}
-                  className="group flex-shrink-0 w-64 mx-4 relative"
-                >
-                  <div className={`relative bg-gradient-to-br ${skill.color} backdrop-blur-sm border ${skill.border} rounded-2xl p-8 transition-all duration-500 hover:scale-105 hover:shadow-2xl hover:shadow-cyan-500/10 group-hover:-translate-y-2`}>
-                    
-                    {/* Skill Logo */}
-                    <div className="relative mb-6 flex items-center justify-center">
-                      <div className="w-20 h-20 rounded-xl bg-white/10 backdrop-blur-sm flex items-center justify-center group-hover:bg-white/20 transition-all duration-300">
-                        <img 
-                          src={skill.logo} 
-                          alt={skill.name}
-                          className="w-12 h-12 object-contain group-hover:scale-110 transition-transform duration-300"
-                          onError={(e) => {
-                            // Fallback for missing images
-                            e.target.style.display = 'none';
-                            e.target.nextSibling.style.display = 'flex';
+              {items.map((skill, idx) => {
+                const projected = project3D(skill.x, skill.y, skill.z, rotation.x, rotation.y);
+                const isHovered = hoveredSkill === skill.name;
+                const isFront = projected.z < 0;
+
+                // Calculate opacity and size based on z-position (depth)
+                const depthFactor = 1 - (projected.z + 220) / 440; // normalized 0 to 1
+                const opacity = 0.2 + depthFactor * 0.8;
+                const baseSize = 40 + depthFactor * 20; // 40px to 60px based on depth
+
+                return (
+                  <div
+                    key={skill.name + idx}
+                    className="absolute transition-all duration-200 cursor-pointer"
+                    style={{
+                      transform: `translate(-50%, -50%) translate(${projected.x}px, ${projected.y}px)`,
+                      zIndex: Math.round(projected.z + 300),
+                      opacity: isHovered ? 1 : opacity,
+                      pointerEvents: isFront ? 'auto' : 'none',
+                    }}
+                    onMouseEnter={() => setHoveredSkill(skill.name)}
+                    onMouseLeave={() => setHoveredSkill(null)}
+                  >
+                    <div
+                      className="relative group"
+                      style={{
+                        transform: `scale(${projected.scale * (isHovered ? 1.15 : 1)})`,
+                        filter: isHovered
+                          ? 'drop-shadow(0 10px 25px rgba(0,0,0,0.3))'
+                          : 'drop-shadow(0 4px 10px rgba(0,0,0,0.15))',
+                        transition: 'all 0.3s ease',
+                      }}
+                    >
+                      {/* Glow effect on hover */}
+                      {isHovered && (
+                        <div
+                          className="absolute inset-0 rounded-full blur-xl animate-pulse"
+                          style={{
+                            background: skill.color,
+                            opacity: 0.4,
+                            transform: `scale(${1.6 + projected.scale * 0.4})`,
                           }}
                         />
-                        <div className="w-12 h-12 bg-gradient-to-br from-slate-600 to-slate-700 rounded-lg items-center justify-center text-slate-400 text-xs hidden">
-                          {skill.name.charAt(0)}
-                        </div>
+                      )}
+
+                      {/* Skill bubble */}
+                      <div
+                        className="relative flex items-center justify-center bg-white rounded-full border-2 transition-all duration-300"
+                        style={{
+                          width: baseSize * (isHovered ? 1.2 : 1),
+                          height: baseSize * (isHovered ? 1.2 : 1),
+                          borderColor: isHovered ? skill.color : 'rgba(255, 255, 255, 0.3)',
+                          boxShadow: isHovered ? `0 0 30px ${skill.color}80` : 'none',
+                        }}
+                      >
+                        <img
+                          src={skill.src}
+                          alt={skill.name}
+                          className="transition-all duration-300"
+                          style={{
+                            width: baseSize * (isHovered ? 0.7 : 0.55),
+                            height: baseSize * (isHovered ? 0.7 : 0.55),
+                            objectFit: "contain",
+                          }}
+                          draggable="false"
+                        />
                       </div>
-                      
-                      {/* Floating Dots */}
-                      <div className="absolute -top-2 -right-2 w-3 h-3 bg-cyan-400/60 rounded-full animate-pulse"></div>
-                      <div className="absolute -bottom-1 -left-1 w-2 h-2 bg-purple-400/60 rounded-full animate-pulse" style={{ animationDelay: '1s' }}></div>
-                    </div>
 
-                    {/* Skill Name */}
-                    <h3 className="text-white text-xl font-semibold text-center mb-2 group-hover:text-cyan-300 transition-colors duration-300">
-                      {skill.name}
-                    </h3>
-                    
-                    {/* Skill Level Indicator */}
-                    <div className="flex justify-center space-x-1">
-                      {[1, 2, 3, 4, 5].map((dot) => (
-                        <div 
-                          key={dot}
-                          className={`w-2 h-2 rounded-full transition-all duration-300 ${
-                            dot <= 4 
-                              ? 'bg-gradient-to-r from-cyan-400 to-blue-500' 
-                              : 'bg-slate-600 group-hover:bg-slate-500'
-                          }`}
-                        ></div>
-                      ))}
+                      {/* Tooltip */}
+                      {isHovered && (
+                        <div className="absolute top-full mt-3 left-1/2 -translate-x-1/2 whitespace-nowrap z-50">
+                          <div
+                            className="px-3 py-1.5 rounded-lg text-white text-sm font-semibold shadow-2xl"
+                            style={{ backgroundColor: skill.color }}
+                          >
+                            {skill.name}
+                          </div>
+                        </div>
+                      )}
                     </div>
-
-                    {/* Hover Glow Effect */}
-                    <div className="absolute -inset-1 bg-gradient-to-r from-cyan-500/20 via-blue-500/20 to-purple-500/20 rounded-2xl blur opacity-0 group-hover:opacity-100 transition-opacity duration-500 -z-10"></div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
         </div>
-
-        {/* Bottom Stats */}
-        <div className={`mt-20 grid grid-cols-2 md:grid-cols-4 gap-8 transition-all duration-1000 delay-500 ${
-          isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
-        }`}>
-          {[
-            { number: '8+', label: 'Technologies' },
-            { number: '1+', label: 'Years Experience' },
-            { number: '10+', label: 'Projects Built' },
-            { number: '∞', label: 'Learning Mindset' }
-          ].map((stat, index) => (
-            <div key={stat.label} className="text-center">
-              <div className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent mb-2">
-                {stat.number}
-              </div>
-              <div className="text-slate-400 text-sm uppercase tracking-wide">{stat.label}</div>
-            </div>
-          ))}
-        </div>
       </div>
-
-      {/* Custom CSS for smooth infinite scroll */}
-      <style jsx>{`
-        @keyframes scroll {
-          0% {
-            transform: translateX(0);
-          }
-          100% {
-            transform: translateX(-${skills.length * 280}px);
-          }
-        }
-        .animate-scroll {
-          animation: scroll 60s linear infinite;
-        }
-        .animate-scroll:hover {
-          animation-play-state: paused;
-        }
-      `}</style>
-    </section>
+    </>
   );
-};
+}
 
-export default Skills;
+

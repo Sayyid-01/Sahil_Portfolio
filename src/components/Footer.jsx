@@ -1,11 +1,13 @@
 import React, { useRef, useEffect } from 'react';
+import Stars from './Stars';
 
 const Footer = () => (
   <footer id="Footer"  className="relative min-h-screen bg-black overflow-hidden">
+    <Stars />
     {/* Animated Background */}
     <div className="absolute inset-0">
       {/* Dynamic gradient mesh */}
-      <div className="absolute inset-0 bg-gradient-to-br from-slate-900 via-slate-900 to-cyan-800"></div>
+      <div className="absolute inset-0 bg-gradient-to-br from-slate-950 via-slate-950 to-slate-950"></div>
 
       {/* Animated grid */}
       <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/2 to-transparent transform skew-y-12 animate-pulse opacity-40"></div>

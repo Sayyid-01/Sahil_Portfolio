@@ -3,6 +3,7 @@ import { DotLottieReact } from '@lottiefiles/dotlottie-react';
 import { motion } from 'framer-motion';
 import { scrollToSection } from "../utils/scrollToSection";
 import HireMeModal from './HireMe';
+import Stars from './Stars';
 
 const container = {
   hidden: { opacity: 0 },
@@ -43,6 +44,7 @@ const Header = () => {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const [isHireMeOpen, setIsHireMeOpen] = useState(false);
 
+
   useEffect(() => {
     const updateMousePosition = (e) => {
       setMousePosition({ x: e.clientX, y: e.clientY });
@@ -53,36 +55,25 @@ const Header = () => {
   }, []);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-slate-800 relative overflow-hidden">
+    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-950 to-slate-950 relative overflow-hidden">
+      <Stars />
       {/* Animated Background Elements */}
       <div className="absolute inset-0">
         <div
-          className="absolute w-96 h-96 rounded-full bg-gradient-to-r from-blue-500/20 to-purple-500/20 blur-3xl"
+          className="absolute w-96 h-96 rounded-full bg-gradient-to-r from-blue-500/10 to-purple-500/10 blur-3xl transition-transform duration-1000 ease-out"
           style={{
             transform: `translate(${mousePosition.x * 0.02}px, ${mousePosition.y * 0.02}px)`,
-            transition: 'transform 0.3s ease-out'
           }}
         />
         <div
-          className="absolute top-1/2 right-1/4 w-72 h-72 rounded-full bg-gradient-to-r from-emerald-500/15 to-cyan-500/15 blur-3xl"
+          className="absolute top-1/3 right-1/4 w-72 h-72 rounded-full bg-gradient-to-r from-emerald-500/8 to-cyan-500/8 blur-3xl transition-transform duration-1000 ease-out"
           style={{
             transform: `translate(${mousePosition.x * -0.015}px, ${mousePosition.y * -0.015}px)`,
-            transition: 'transform 0.3s ease-out'
           }}
         />
       </div>
 
-      {/* Grid Pattern Overlay */}
-      <div
-        className="absolute inset-0 opacity-20"
-        style={{
-          backgroundImage: `
-            linear-gradient(rgba(59, 130, 246, 0.1) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(59, 130, 246, 0.1) 1px, transparent 1px)
-          `,
-          backgroundSize: '60px 60px'
-        }}
-      />
+
 
       <header className="relative z-10">
         <div
@@ -91,7 +82,7 @@ const Header = () => {
           initial="hidden"
           animate="show"
         >
-          <div className="grid lg:grid-cols-2 gap-12 items-center w-full max-w-7xl mx-auto">
+          <div className="grid lg:grid-cols-2 pt-32 lg:pt-0  gap-12 items-center w-full max-w-7xl mx-auto">
 
             {/* Left Side - Header Content */}
             <div className="space-y-8">
@@ -121,7 +112,7 @@ const Header = () => {
                 <h2 className="text-2xl md:text-3xl lg:text-4xl font-semibold text-slate-200 leading-tight">
                   Full Stack{" "}
                   <span className="relative inline-block">
-                    <span className="bg-gradient-to-r from-blue-400 via-purple-400 to-emerald-400 bg-clip-text text-transparent">
+                    <span className="bg-gradient-to-r from-blue-400 via-purple-400 to-emerald-400 bg-clip-text text-transparent typing">
                       Web Developer
                     </span>
                     <div className="absolute -bottom-2 left-0 right-0 h-1 bg-gradient-to-r from-blue-400 via-purple-400 to-emerald-400 rounded-full opacity-60"></div>
@@ -138,7 +129,7 @@ const Header = () => {
               </div>
 
               {/* Action Buttons */}
-              <div variants={item} className="flex flex-col sm:flex-row gap-6">
+              <div variants={item} className="flex flex-col sm:flex-row gap-6 w-[90vw] sm:w-full">
                 <button onClick={() => setIsHireMeOpen(true)} className="group relative px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 rounded-xl font-semibold text-white transition-all duration-300 hover:shadow-lg hover:shadow-blue-500/25 hover:scale-105 active:scale-95">
                   <span className="relative z-10">Let's Connect</span>
                   <div className="absolute inset-0 bg-gradient-to-r from-blue-500 to-purple-500 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
@@ -152,23 +143,30 @@ const Header = () => {
 
               {/* Social Links */}
               <div variants={item} className="flex gap-6">
-                {['GitHub', 'LinkedIn', 'Twitter'].map((platform) => (
+                {[
+                  { name: "GitHub", url: "https://github.com/Sayyid-01" },
+                  { name: "LinkedIn", url: "https://www.linkedin.com/in/sahil-ansari-8b98b0364/" },
+                  { name: "Vercel", url: "https://vercel.com/sayyid-01s-projects" }
+                ].map((platform) => (
                   <a
-                    key={platform}
-                    href="#"
+                    key={platform.name}
+                    href={platform.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="text-slate-500 hover:text-white transition-colors duration-300 text-sm tracking-wide hover:underline underline-offset-4"
                   >
-                    {platform}
+                    {platform.name}
                   </a>
                 ))}
               </div>
+
             </div>
 
             {/* Right Side - Video Section */}
             <div variants={item} className="flex justify-center lg:justify-end">
               <iframe
                 src="https://lottie.host/embed/002e1e22-561c-4caf-b809-cc351ac4a234/BmmGx0i19l.lottie"
-                className="w-[400px] h-[400px]"
+                className="w-[420px] h-[420px]"
               ></iframe>
             </div>
           </div>

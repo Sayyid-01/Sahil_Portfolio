@@ -36,7 +36,10 @@ const HireMeModal = ({ isOpen, onClose }) => {
   const handleSubmit = (e) => {
     e.preventDefault();
     setIsSubmitting(true);
-
+    if (!formData.name || !formData.email || !formData.company || !formData.message) {
+      setSubmitStatus('error');
+      return;
+    }
     // Simulate form submission
     setTimeout(() => {
       setIsSubmitting(false);
@@ -63,12 +66,12 @@ const HireMeModal = ({ isOpen, onClose }) => {
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       {/* Backdrop */}
       <div
-        className="absolute inset-0 bg-slate-900/80 backdrop-blur-sm transition-opacity duration-300"
+        className="absolute inset-0 bg-slate-900/50 backdrop-blur-sm transition-opacity duration-300"
         onClick={onClose}
       ></div>
 
       {/* Modal */}
-      <div className="relative w-full max-w-4xl max-h-[90vh] bg-slate-800/95 backdrop-blur-xl border border-slate-700/50 rounded-3xl shadow-2xl shadow-slate-900/50 overflow-hidden animate-modal-appear">
+      <div className="relative w-full max-w-4xl max-h-[90vh] bg-slate-800/2 backdrop-blur-xl border border-slate-700/50 rounded-3xl shadow-2xl shadow-slate-900/50 overflow-hidden animate-modal-appear">
 
         {/* Background Effects */}
         <div className="absolute inset-0">
@@ -89,7 +92,7 @@ const HireMeModal = ({ isOpen, onClose }) => {
         <div className="relative z-10 flex flex-col lg:flex-row h-full max-h-[90vh]">
 
           {/* Left Side - Header & Info */}
-          <div className="lg:w-2/5 p-8 lg:p-12 bg-gradient-to-br from-slate-800/50 to-slate-900/50 flex flex-col justify-center">
+          <div className="lg:w-2/5 p-8 lg:p-12 bg-gradient-to-br from-slate-800/60 to-slate-900/60 flex flex-col justify-center border-r border-slate-700/20">
             <div className="text-center lg:text-left">
               <div className="inline-block px-4 py-2 bg-gradient-to-r from-cyan-500/20 to-blue-500/20 backdrop-blur-sm border border-cyan-500/30 rounded-full mb-6">
                 <span className="text-cyan-300 text-sm font-medium tracking-wide">LET'S WORK TOGETHER</span>

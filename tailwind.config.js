@@ -5,7 +5,12 @@ export default {
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
   theme: {
-    extend: {},
+    extend: {
+      screens: {
+        sx430: "430px",  
+        sx650: "650px",  
+      },
+    },
   },
   plugins: [],
 }

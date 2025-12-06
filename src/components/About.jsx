@@ -1,9 +1,23 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useMemo } from 'react';
+import Stars from './Stars';
 
 const About = () => {
   const [isVisible, setIsVisible] = useState(false);
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const sectionRef = useRef(null);
+
+  //generate random starts
+  const stars = useMemo(() => {
+      return Array.from({ length: 150 }, (_, i) => ({
+        id: i,
+        x: Math.random() * 100,
+        y: Math.random() * 100,
+        size: Math.random() * 2 + 0.5,
+        duration: Math.random() * 3 + 2,
+        delay: Math.random() * 5,
+        opacity: Math.random() * 0.5 + 0.3,
+      }));
+    }, []);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -55,14 +69,16 @@ const About = () => {
     { name: 'Backend Development', level: 85 },
     { name: 'UI/UX Design', level: 80 },
     { name: 'Database Management', level: 88 }
-  ];
+  ];3
 
   return (
     <section
       id='about'
       ref={sectionRef}
-      className="relative min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 py-20 overflow-hidden"
+      className="relative min-h-screen bg-gradient-to-br from-slate-950 via-slate-950 to-slate-950 py-20 overflow-hidden"
     >
+      <Stars />
+
       {/* Animated Background */}
       <div className="absolute inset-0">
         <div
@@ -79,17 +95,7 @@ const About = () => {
         />
       </div>
 
-      {/* Grid Pattern */}
-      <div
-        className="absolute inset-0 opacity-10"
-        style={{
-          backgroundImage: `
-            linear-gradient(rgba(59, 130, 246, 0.1) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(59, 130, 246, 0.1) 1px, transparent 1px)
-          `,
-          backgroundSize: '40px 40px'
-        }}
-      />
+      
 
       <div className="relative z-10 container mx-auto px-6 lg:px-8">
         <div className="grid lg:grid-cols-2 gap-16 items-center max-w-7xl mx-auto">

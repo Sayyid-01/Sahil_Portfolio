@@ -1,4 +1,5 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useMemo } from 'react';
+import Stars from "./Stars";
 
 // Mock experience data - replace with your actual import
 const experiences = [
@@ -27,6 +28,19 @@ const Experience = () => {
   const [visibleCards, setVisibleCards] = useState([]);
   const sectionRef = useRef(null);
 
+   const stars = useMemo(() => {
+        return Array.from({ length: 150 }, (_, i) => ({
+          id: i,
+          x: Math.random() * 100,
+          y: Math.random() * 100,
+          size: Math.random() * 2 + 0.5,
+          duration: Math.random() * 3 + 2,
+          delay: Math.random() * 5,
+          opacity: Math.random() * 0.5 + 0.3,
+        }));
+      }, []);
+  
+
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -54,8 +68,11 @@ const Experience = () => {
     <section 
     id='education'
       ref={sectionRef}
-      className="relative min-h-screen bg-gradient-to-br from-slate-900 via-slate-900 to-slate-800 py-20"
+      className="relative min-h-screen bg-gradient-to-br from-slate-950 via-slate-950 to-slate-950 py-20"
     >
+      <Stars />
+
+
       {/* Background Effects */}
       <div className="absolute inset-0">
         <div className="absolute w-96 h-96 rounded-full bg-gradient-to-r from-emerald-500/10 to-cyan-500/10 blur-3xl top-1/4 right-1/4"></div>
@@ -68,8 +85,8 @@ const Experience = () => {
         <div className={`text-center mb-16 transition-all duration-1000 ${
           isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
         }`}>
-          <div className="inline-block px-6 py-3 bg-gradient-to-r from-emerald-500/10 to-cyan-500/10 backdrop-blur-sm border border-emerald-500/20 rounded-full mb-6">
-            <span className="text-emerald-300 text-sm font-medium tracking-wide uppercase">Academic Journey</span>
+          <div className="inline-block px-6 py-3 bg-gradient-to-r from-blue-500/10 to-blue-500/10 backdrop-blur-sm border border-emerald-500/20 rounded-full mb-6">
+            <span className="text-blue-300 text-sm font-medium tracking-wide uppercase">Academic Journey</span>
           </div>
           
           <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight">
@@ -106,7 +123,7 @@ const Experience = () => {
                     : `opacity-0 ${index % 2 === 0 ? '-translate-x-10' : 'translate-x-10'} translate-y-4`
                 } ${index % 2 === 0 ? 'md:mr-auto md:pr-8' : 'md:ml-auto md:pl-8'}`}>
                   
-                  <div className="group relative bg-slate-800/60 backdrop-blur-sm border border-slate-700/50 rounded-2xl p-8 hover:bg-slate-700/60 hover:border-slate-600/50 transition-all duration-500 hover:scale-[1.02] hover:shadow-xl hover:shadow-emerald-500/10">
+                  <div className="group relative bg-slate-800/60 backdrop-blur-sm border border-slate-700/50 rounded-2xl p-8 hover:bg-blue-700/20 hover:border-slate-600/50 transition-all duration-500 hover:scale-[1.02] hover:shadow-xl hover:shadow-emerald-500/10">
                     
                     {/* Card Header */}
                     <div className="flex items-start justify-between mb-6">
