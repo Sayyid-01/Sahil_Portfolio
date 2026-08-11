@@ -4,6 +4,14 @@ import Stars from './Stars';
 // Enhanced projects data with more details
 const projects = [
   {
+    title: "Roshan Agro & Poultry",
+    description: "A complete poultry farm management and e-commerce platform with admin inventory management, customer ordering, product management, invoicing, expenses, suppliers, payments, and business analytics.",
+    image: "https://res.cloudinary.com/zofwznzg/image/upload/v1786425146/Screenshot_2026-08-11_at_10.35.06_AM_nrm3fv.png",
+    link: "https://roshan-poultry-frontend.vercel.app/",
+    tech: ["React", "JavaScript", "Node.js", "Express.js", "MongoDB", "Razorpay"],
+    year: "2026"
+  },
+  {
     title: "Health Connect",
     description: "A comprehensive platform connecting patients with healthcare providers, featuring seamless appointment scheduling, telemedicine services, and real-time health monitoring.",
     image: "../assets/healthcare.png",
@@ -11,6 +19,9 @@ const projects = [
     tech: ["React", "CSS", "JavaScript", "API"],
     year: "2024"
   },
+
+
+
   {
     title: "Pokemon Explorer",
     description: "An immersive Pokémon database featuring the original 150 Pokémon with detailed statistics, evolutionary chains, and stunning visual galleries for enthusiasts.",
@@ -32,9 +43,11 @@ const projects = [
     description: "A modern stack overflow clone, offering a platform for coding enthusiasts to share knowledge and seek help from experienced developers.",
     image: "./assets/stackoverflow.png",
     link: "https://stackoverflow-opal-eight.vercel.app/",
-    tech: ["Next", "Vercel", "Tailwind", "API", "MongoDB", ],
+    tech: ["Next", "Vercel", "Tailwind", "API", "MongoDB",],
     year: "2024"
   },
+
+
 ];
 
 const Projects = () => {
